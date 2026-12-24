@@ -1672,13 +1672,14 @@ class EBillDownloaderApp(tk.Tk):
         self.title("E-Bill Downloader")
         self.configure(bg=BG_DARK)
         self.resizable(True, True)
-        w, h = 640, 630
+        scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        w, h = int(640 * scale), int(590 * scale)
         sw = self.winfo_screenwidth()
         sh = self.winfo_screenheight()
         px = max(0, (sw - w) // 2)
         py = max(0, (sh - h) // 2)
         self.geometry(f"{w}x{h}+{px}+{py}")
-        self.minsize(580, 540)
+        self.minsize(int(580 * scale), int(540 * scale))
 
         # Application Icon
         self._icon_img = None
@@ -2492,7 +2493,23 @@ class EBillDownloaderApp(tk.Tk):
 # ──────────────────────────────────────────────────────────────
 #  APPLICATION ENTRY POINT
 # ──────────────────────────────────────────────────────────────
+def _enable_windows_dpi_awareness():
+    """Enable DPI awareness on Windows so Tkinter fonts render sharply on scaled displays."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except Exception:
+        try:
+            import ctypes
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
 def start_app():
+    _enable_windows_dpi_awareness()
     app = EBillDownloaderApp()
     try:
         if app.winfo_exists():
