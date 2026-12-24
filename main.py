@@ -60,7 +60,7 @@ from openpyxl import load_workbook
 # ──────────────────────────────────────────────────────────────
 APP_NAME = "EBillDownloader"
 APP_TITLE = "E-Bill Downloader"
-APP_VERSION = "1.0.15"
+APP_VERSION = "1.0.16"
 DEFAULT_URL = "https://bill.pitc.com.pk/pescobill"
 LICENSE_API_URL = os.environ.get("LICENSE_API_URL", "https://e-bill-downloader.vercel.app").rstrip("/")
 UPDATE_API_URL = f"{LICENSE_API_URL}/api/updates/latest"
@@ -1041,7 +1041,8 @@ class AboutDialog(tk.Toplevel):
         except Exception:
             pass
 
-        w, h = 460, 420
+        scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        w, h = int(460 * scale), int(420 * scale)
         if parent and parent.winfo_exists() and parent.winfo_viewable():
             px = parent.winfo_rootx() + (parent.winfo_width() // 2) - (w // 2)
             py = parent.winfo_rooty() + (parent.winfo_height() // 2) - (h // 2)
